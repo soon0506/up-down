@@ -1,85 +1,10 @@
 import type { CategoryDeck } from '../types/game';
 import { w } from './helpers';
+import { buildDisneyDeck, buildKpopDeck } from './subDecks';
 
 export const DECKS_KIDS_ES: CategoryDeck[] = [
-  {
-    id: 'kids-es-disney',
-    audience: 'kids',
-    language: 'es',
-    title: 'Disney y Pixar',
-    subtitle: 'Princesas, héroes y amigos mágicos',
-    emoji: '🏰',
-    gradient: ['#3B82F6', '#9333EA'],
-    accentColor: '#4F46E5',
-    words: [
-      // Fácil (30)
-      w('Mickey Mouse', 1, '미키마우스'), w('Minnie Mouse', 1, '미니마우스'), w('Pato Donald', 1, '도날드 덕'), w('Goofy', 1, '구피'),
-      w('Pluto', 1, '플루토'), w('Winnie the Pooh', 1, '곰돌이 푸'), w('Tigger', 1, '티거'), w('Piglet', 1, '피글렛'),
-      w('Elsa', 1, '엘사'), w('Anna', 1, '안나'), w('Olaf', 1, '올라프'), w('Cenicienta', 1, '신데렐라'),
-      w('Blancanieves', 1, '백설공주'), w('La Sirenita', 1, '인어공주'), w('Rapunzel', 1, '라푼젤'), w('Simba', 1, '심바'),
-      w('Aladdín', 1, '알라딘'), w('El Genio', 1, '지니'), w('Peter Pan', 1, '피터팬'), w('Campanilla', 1, '팅커벨'),
-      w('Woody', 1, '우디'), w('Nemo', 1, '니모'), w('Dory', 1, '도리'), w('Frozen', 1, '겨울왕국'),
-      w('Toy Story', 1, '토이 스토리'), w('Disneylandia', 1, '디즈니랜드'), w('Zapatilla de Cristal', 1, '유리구두'), w('Alfombra Mágica', 1, '마법 양탄자'),
-      w('Bambi', 1, '밤비'), w('Dumbo', 1, '덤보'),
-      // Normal (30)
-      w('Buzz Lightyear', 2, '버즈 라이트이어'), w('Jessie', 2, '제시'), w('Forky', 2, '포키'), w('Stitch', 2, '스티치'),
-      w('Moana', 2, '모아나'), w('Maui', 2, '마우이'), w('Judy Hopps', 2, '주디 홉스'), w('Nick Wilde', 2, '닉 와일드'),
-      w('Flash', 2, '플래시(나무늘보)'), w('Baymax', 2, '베이맥스'), w('Mulán', 2, '뮬란'), w('Bella', 2, '벨(미녀와 야수)'),
-      w('La Bestia', 2, '야수'), w('Pinocho', 2, '피노키오'), w('Sulley', 2, '설리반'), w('Mike Wazowski', 2, '마이크 와조스키'),
-      w('Boo', 2, '부(몬스터 주식회사)'), w('Alegría', 2, '기쁨이'), w('Tristeza', 2, '슬픔이'), w('Furia', 2, '버럭이'),
-      w('Desagrado', 2, '까칠이'), w('Temor', 2, '소심이'), w('Timón', 2, '티몬'), w('Pumba', 2, '품바'),
-      w('Sven', 2, '스벤'), w('Kristoff', 2, '크리스토프'), w('Jasmín', 2, '자스민'), w('Princesa Aurora', 2, '오로라 공주'),
-      w('Chip y Dale', 2, '칩과 데일'), w('Zootopia', 2, '주토피아'),
-      // Difícil (30)
-      w('Mirabel', 3, '미라벨(엔칸토)'), w('Bruno', 3, '브루노'), w('Ralph el Demoledor', 3, '주먹왕 랄프'), w('Vanellope', 3, '바넬로피'),
-      w('WALL-E', 3, '월-E'), w('EVA', 3, '이브(월-E)'), w('Remy', 3, '레미(라따뚜이)'), w('Rayo McQueen', 3, '라이트닝 맥퀸'),
-      w('Mate', 3, '메이터'), w('Mérida', 3, '메리다'), w('Pocahontas', 3, '포카혼타스'), w('Tarzán', 3, '타잔'),
-      w('Hércules', 3, '헤라클레스'), w('Ansiedad', 3, '불안이'), w('Vergüenza', 3, '당황이'), w('Cruella', 3, '크루엘라'),
-      w('Maléfica', 3, '말레피센트'), w('Úrsula', 3, '우르술라'), w('Capitán Garfio', 3, '후크 선장'), w('Scar', 3, '스카'),
-      w('Jafar', 3, '자파'), w('Espejo Mágico', 3, '마법의 거울'), w('Libre Soy', 3, 'Let It Go(스페인어)'), w('Coco', 3, '코코'),
-      w('Miguel', 3, '미겔'), w('Elementos', 3, '엘리멘탈'), w('Ember', 3, '앰버'), w('Wade', 3, '웨이드'),
-      w('Carl Fredricksen', 3, '칼 할아버지'), w('Los Increíbles', 3, '인크레더블'),
-    ],
-  },
-  {
-    id: 'kids-es-kpop',
-    audience: 'kids',
-    language: 'es',
-    title: 'Estrellas K-POP',
-    subtitle: 'Idols, canciones y bailes famosos',
-    emoji: '🎵',
-    gradient: ['#EC4899', '#8B5CF6'],
-    accentColor: '#DB2777',
-    words: [
-      // Fácil (30)
-      w('BTS', 1, '방탄소년단'), w('BLACKPINK', 1, '블랙핑크'), w('IU', 1, '아이유'), w('PSY', 1, '싸이'),
-      w('NewJeans', 1, '뉴진스'), w('IVE', 1, '아이브'), w('aespa', 1, '에스파'), w('TWICE', 1, '트와이스'),
-      w('SEVENTEEN', 1, '세븐틴'), w('LE SSERAFIM', 1, '르세라핌'), w('Jang Wonyoung', 1, '장원영'), w('An Yujin', 1, '안유진'),
-      w('Jungkook', 1, '정국'), w('V', 1, '뷔'), w('Jimin', 1, '지민'), w('Jennie', 1, '제니'),
-      w('Rosé', 1, '로제'), w('Jisoo', 1, '지수'), w('Lisa', 1, '리사'), w('Karina', 1, '카리나'),
-      w('Winter', 1, '윈터'), w('Gangnam Style', 1, '강남스타일'), w('APT.', 1, '아파트(로제)'), w('Lightstick', 1, '응원봉'),
-      w('Concierto', 1, '콘서트'), w('Video Musical', 1, '뮤직비디오'), w('Ídolo', 1, '아이돌'), w('Grupo Femenino', 1, '걸그룹'),
-      w('Grupo Masculino', 1, '보이그룹'), w('Karaoke', 1, '노래방'),
-      // Normal (30)
-      w('Stray Kids', 2, '스트레이 키즈'), w('(G)I-DLE', 2, '(여자)아이들'), w('ITZY', 2, '있지'), w('RIIZE', 2, '라이즈'),
-      w('ILLIT', 2, '아일릿'), w('TXT', 2, '투모로우바이투게더'), w('ENHYPEN', 2, '엔하이픈'), w('DAY6', 2, '데이식스'),
-      w('BIGBANG', 2, '빅뱅'), w('Girls’ Generation', 2, '소녀시대'), w('Red Velvet', 2, '레드벨벳'), w('SHINee', 2, '샤이니'),
-      w('EXO', 2, '엑소'), w('G-Dragon', 2, '지드래곤'), w('Taeyeon', 2, '태연'), w('Cha Eun-woo', 2, '차은우'),
-      w('Dynamite', 2, '다이너마이트'), w('Butter', 2, '버터'), w('Love Dive', 2, '러브 다이브'), w('I AM', 2, '아이엠'),
-      w('Super Shy', 2, '슈퍼 샤이'), w('Hype Boy', 2, '하입보이'), w('Supernova', 2, '슈퍼노바'), w('Magnetic', 2, '마그네틱'),
-      w('Coreografía', 2, '안무/칼군무'), w('Photocard', 2, '포토카드'), w('Reto de Baile', 2, '댄스 챌린지'), w('Fan Meeting', 2, '팬미팅'),
-      w('Escenario', 2, '무대'), w('Coro de Fans', 2, '떼창'),
-      // Difícil (30)
-      w('ZEROBASEONE', 3, '제로베이스원'), w('BOYNEXTDOOR', 3, '보이넥스트도어'), w('BABYMONSTER', 3, '베이비몬스터'), w('KISS OF LIFE', 3, '키스오브라이프'),
-      w('QWER', 3, '큐더블유이알'), w('TWS', 3, '투어스'), w('ATEEZ', 3, '에이티즈'), w('NMIXX', 3, '엔믹스'),
-      w('STAYC', 3, '스테이씨'), w('fromis_9', 3, '프로미스나인'), w('VIVIZ', 3, '비비지'), w('TREASURE', 3, '트레저'),
-      w('THE BOYZ', 3, '더보이즈'), w('NCT DREAM', 3, '엔시티 드림'), w('AKMU', 3, '악뮤'), w('BOL4', 3, '볼빨간사춘기'),
-      w('Lee Mujin', 3, '이무진'), w('BIBI', 3, '비비'), w('Zico', 3, '지코'), w('Crush', 3, '크러쉬'),
-      w('Bis (Encore)', 3, '앵콜'), w('Fancam', 3, '직캠'), w('Hada del Final', 3, '엔딩요정'), w('Primer Lugar', 3, '음방 1위'),
-      w('Aprendiz', 3, '연습생'), w('Regreso Musical', 3, '컴백'), w('Firma de Autógrafos', 3, '팬싸인회'), w('Entradas Agotadas', 3, '티켓 매진'),
-      w('Gira Mundial', 3, '월드투어'), w('Álbum Nuevo', 3, '새 앨범'),
-    ],
-  },
+  buildDisneyDeck('kids', 'es'),
+  buildKpopDeck('kids', 'es'),
   {
     id: 'kids-es-animals',
     audience: 'kids',

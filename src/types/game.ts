@@ -23,6 +23,7 @@ export interface CategoryDeck {
   accentColor: string;
   words: WordItem[];
   isMix?: boolean;
+  subDecks?: CategoryDeck[];
 }
 
 export interface GameSettings {

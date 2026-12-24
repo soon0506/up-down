@@ -35,6 +35,7 @@ import { ResultScreen } from './components/ResultScreen';
 import { TeamFinalScreen } from './components/TeamFinalScreen';
 import { SettingsModal } from './components/SettingsModal';
 import { ShareQrModal } from './components/ShareQrModal';
+import { SubDeckModal } from './components/SubDeckModal';
 import {
   InstallAppModal,
   type BeforeInstallPromptEvent,
@@ -74,6 +75,7 @@ export function App() {
   const [settingsModalOpen, setSettingsModalOpen] = useState<boolean>(false);
   const [shareQrModalOpen, setShareQrModalOpen] = useState<boolean>(false);
   const [installModalOpen, setInstallModalOpen] = useState<boolean>(false);
+  const [subDeckParent, setSubDeckParent] = useState<CategoryDeck | null>(null);
 
   const [isInstalledStandalone, setIsInstalledStandalone] = useState<boolean>(
     () => detectStandaloneMode(),
@@ -158,6 +160,12 @@ export function App() {
   const handleSelectDeckFromHome = useCallback(
     (deck: CategoryDeck) => {
       setTeamMatch(null);
+      if (deck.subDecks && deck.subDecks.length > 0) {
+        soundEngine.unlock();
+        soundEngine.playTap();
+        setSubDeckParent(deck);
+        return;
+      }
       void prepareDeckAndEnterReady(deck);
     },
     [prepareDeckAndEnterReady],
@@ -171,7 +179,25 @@ export function App() {
 
   const handleSelectDeckForTeamTurn = useCallback(
     (deck: CategoryDeck) => {
+      if (
+        teamMatch?.categoryRule === 'per-turn' &&
+        deck.subDecks &&
+        deck.subDecks.length > 0
+      ) {
+        soundEngine.unlock();
+        soundEngine.playTap();
+        setSubDeckParent(deck);
+        return;
+      }
       void prepareDeckAndEnterReady(deck);
+    },
+    [prepareDeckAndEnterReady, teamMatch],
+  );
+
+  const handleSelectSubDeck = useCallback(
+    (subDeck: CategoryDeck) => {
+      setSubDeckParent(null);
+      void prepareDeckAndEnterReady(subDeck);
     },
     [prepareDeckAndEnterReady],
   );
@@ -392,6 +418,14 @@ export function App() {
         deferredPrompt={deferredInstallPrompt}
         onTriggerNativeInstall={handleTriggerNativeInstall}
         onClose={() => setInstallModalOpen(false)}
+      />
+
+      <SubDeckModal
+        parentDeck={subDeckParent}
+        difficulty={difficulty}
+        bestScores={bestScores}
+        onSelectSubDeck={handleSelectSubDeck}
+        onClose={() => setSubDeckParent(null)}
       />
     </div>
   );

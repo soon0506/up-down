@@ -1,46 +1,9 @@
 import type { CategoryDeck } from '../types/game';
 import { w } from './helpers';
+import { buildDisneyDeck, buildKpopDeck } from './subDecks';
 
 export const DECKS_FRIENDS_ES: CategoryDeck[] = [
-  {
-    id: 'friends-es-kpop',
-    audience: 'friends',
-    language: 'es',
-    title: 'K-POP',
-    subtitle: 'Leyendas, hits y cultura fandom',
-    emoji: '🎧',
-    gradient: ['#EC4899', '#8B5CF6'],
-    accentColor: '#DB2777',
-    words: [
-      // Fácil (30)
-      w('BTS', 1, '방탄소년단'), w('BLACKPINK', 1, '블랙핑크'), w('IU', 1, '아이유'), w('PSY', 1, '싸이'),
-      w('BIGBANG', 1, '빅뱅'), w('Girls’ Generation', 1, '소녀시대'), w('TWICE', 1, '트와이스'), w('NewJeans', 1, '뉴진스'),
-      w('IVE', 1, '아이브'), w('aespa', 1, '에스파'), w('SEVENTEEN', 1, '세븐틴'), w('LE SSERAFIM', 1, '르세라핌'),
-      w('G-Dragon', 1, '지드래곤'), w('EXO', 1, '엑소'), w('Red Velvet', 1, '레드벨벳'), w('DAY6', 1, '데이식스'),
-      w('Gangnam Style', 1, '강남스타일'), w('Lightstick', 1, '응원봉'), w('Jungkook', 1, '정국'), w('Jennie', 1, '제니'),
-      w('Rosé', 1, '로제'), w('Jang Wonyoung', 1, '장원영'), w('Karina', 1, '카리나'), w('APT.', 1, '아파트(로제)'),
-      w('Dynamite', 1, '다이너마이트'), w('Wonder Girls', 1, '원더걸스'), w('2NE1', 1, '투애니원'), w('SHINee', 1, '샤이니'),
-      w('Super Junior', 1, '슈퍼주니어'), w('TVXQ!', 1, '동방신기'),
-      // Normal (30)
-      w('Stray Kids', 2, '스트레이 키즈'), w('NCT', 2, '엔시티'), w('(G)I-DLE', 2, '(여자)아이들'), w('ITZY', 2, '있지'),
-      w('ENHYPEN', 2, '엔하이픈'), w('TXT', 2, '투모로우바이투게더'), w('MAMAMOO', 2, '마마무'), w('BTOB', 2, '비투비'),
-      w('ZEROBASEONE', 2, '제로베이스원'), w('RIIZE', 2, '라이즈'), w('Taeyeon', 2, '태연'), w('Taeyang', 2, '태양'),
-      w('Sunmi', 2, '선미'), w('Chungha', 2, '청하'), w('Hwasa', 2, '화사'), w('Zico', 2, '지코'),
-      w('Jay Park', 2, '박재범'), w('AKMU', 2, '악뮤'), w('Jannabi', 2, '잔나비'), w('10CM', 2, '십센치'),
-      w('H.O.T.', 2, '에이치오티'), w('god', 2, '지오디'), w('Shinhwa', 2, '신화'), w('KARA', 2, '카라'),
-      w('SISTAR', 2, '씨스타'), w('Hype Boy', 2, '하입보이'), w('Love Dive', 2, '러브 다이브'), w('Supernova', 2, '슈퍼노바'),
-      w('Photocard', 2, '포토카드'), w('Coreografía Sincronizada', 2, '칼군무'),
-      // Difícil (30)
-      w('ATEEZ', 3, '에이티즈'), w('KISS OF LIFE', 3, '키스오브라이프'), w('ILLIT', 3, '아일릿'), w('BOYNEXTDOOR', 3, '보이넥스트도어'),
-      w('BABYMONSTER', 3, '베이비몬스터'), w('QWER', 3, '큐더블유이알'), w('TWS', 3, '투어스'), w('NMIXX', 3, '엔믹스'),
-      w('STAYC', 3, '스테이씨'), w('fromis_9', 3, '프로미스나인'), w('ASTRO', 3, '아스트로'), w('MONSTA X', 3, '몬스타엑스'),
-      w('THE BOYZ', 3, '더보이즈'), w('TREASURE', 3, '트레저'), w('OH MY GIRL', 3, '오마이걸'), w('WJSN', 3, '우주소녀'),
-      w('INFINITE', 3, '인피니트'), w('HIGHLIGHT', 3, '하이라이트'), w('Fancam', 3, '직캠'), w('Ending Fairy', 3, '엔딩요정'),
-      w('Fanchant', 3, '응원법/떼창'), w('Premio Musical', 3, '음방 1위'), w('Bis del Concierto', 3, '앵콜 무대'), w('Firma de Fans', 3, '팬싸인회'),
-      w('Reto de Baile', 3, '댄스 챌린지'), w('Remontada en Listas', 3, '역주행'), w('Sin Entradas', 3, '티켓팅 광탈'), w('Showcase', 3, '쇼케이스'),
-      w('Bias Favorito', 3, '최애'), w('Fandom', 3, '팬덤'),
-    ],
-  },
+  buildKpopDeck('friends', 'es'),
   {
     id: 'friends-es-actors',
     audience: 'friends',
@@ -80,45 +43,7 @@ export const DECKS_FRIENDS_ES: CategoryDeck[] = [
       w('Park Hae-il', 3, '박해일'), w('Chun Woo-hee', 3, '천우희'),
     ],
   },
-  {
-    id: 'friends-es-disney',
-    audience: 'friends',
-    language: 'es',
-    title: 'Disney y Pixar',
-    subtitle: 'Clásicos, villanos, Pixar y canciones',
-    emoji: '🏰',
-    gradient: ['#2563EB', '#9333EA'],
-    accentColor: '#4F46E5',
-    words: [
-      // Fácil (30)
-      w('Frozen', 1, '겨울왕국'), w('El Rey León', 1, '라이온 킹'), w('Aladdín', 1, '알라딘'), w('La Bella y la Bestia', 1, '미녀와 야수'),
-      w('Toy Story', 1, '토이 스토리'), w('Intensamente', 1, '인사이드 아웃'), w('Zootopia', 1, '주토피아'), w('Mickey Mouse', 1, '미키마우스'),
-      w('Pato Donald', 1, '도날드 덕'), w('Elsa', 1, '엘사'), w('Anna', 1, '안나'), w('Olaf', 1, '올라프'),
-      w('Simba', 1, '심바'), w('El Genio', 1, '지니'), w('Winnie the Pooh', 1, '곰돌이 푸'), w('Cenicienta', 1, '신데렐라'),
-      w('Blancanieves', 1, '백설공주'), w('La Sirenita', 1, '인어공주'), w('Enredados', 1, '라푼젤'), w('Peter Pan', 1, '피터팬'),
-      w('Buscando a Nemo', 1, '니모를 찾아서'), w('Woody', 1, '우디'), w('Buzz Lightyear', 1, '버즈 라이트이어'), w('Disneylandia', 1, '디즈니랜드'),
-      w('Disney+', 1, '디즈니+'), w('Libre Soy', 1, '렛 잇 고(스페인어)'), w('Zapatilla de Cristal', 1, '유리구두'), w('Alfombra Mágica', 1, '마법 양탄자'),
-      w('Pinocho', 1, '피노키오'), w('Dumbo', 1, '덤보'),
-      // Normal (30)
-      w('Monsters, Inc.', 2, '몬스터 주식회사'), w('Ratatouille', 2, '라따뚜이'), w('Up', 2, '업(Up)'), w('WALL-E', 2, '월-E'),
-      w('Coco', 2, '코코'), w('Soul', 2, '소울'), w('Elementos', 2, '엘리멘탈'), w('Moana', 2, '모아나'),
-      w('Encanto', 2, '엔칸토'), w('Mulán', 2, '뮬란'), w('Ralph el Demoledor', 2, '주먹왕 랄프'), w('Grandes Héroes', 2, '빅 히어로'),
-      w('Lilo y Stitch', 2, '릴로와 스티치'), w('Los Increíbles', 2, '인크레더블'), w('Cars', 2, '카(Cars)'), w('Judy Hopps', 2, '주디 홉스'),
-      w('Nick Wilde', 2, '닉 와일드'), w('Baymax', 2, '베이맥스'), w('Sulley', 2, '설리반'), w('Mike Wazowski', 2, '마이크 와조스키'),
-      w('Alegría', 2, '기쁨이'), w('Tristeza', 2, '슬픔이'), w('Timón y Pumba', 2, '티몬과 품바'), w('Hakuna Matata', 2, '하쿠나 마타타'),
-      w('Pocahontas', 2, '포카혼타스'), w('Tarzán', 2, '타잔'), w('Hércules', 2, '헤라클레스'), w('Bambi', 2, '밤비'),
-      w('101 Dálmatas', 2, '101마리 달마시안'), w('Alicia en el País de las Maravillas', 2, '이상한 나라의 앨리스'),
-      // Difícil (30)
-      w('Maléfica', 3, '말레피센트'), w('Cruella', 3, '크루엘라'), w('Úrsula', 3, '우르술라'), w('Gastón', 3, '가스통'),
-      w('Scar', 3, '스카'), w('Hades', 3, '하데스'), w('Jafar', 3, '자파'), w('Capitán Garfio', 3, '후크 선장'),
-      w('Jack Sparrow', 3, '잭 스패로우'), w('Carl Fredricksen', 3, '칼 할아버지'), w('Miguel', 3, '미겔(코코)'), w('Wade Ripple', 3, '웨이드(엘리멘탈)'),
-      w('Ember Lumen', 3, '앰버(엘리멘탈)'), w('Ansiedad', 3, '불안이'), w('Campanilla', 3, '팅커벨'), w('Chip y Dale', 3, '칩과 데일'),
-      w('Lámpara de Pixar', 3, '픽사 램프'), w('Un Mundo Ideal', 3, 'A Whole New World'), w('Recuérdame', 3, 'Remember Me(코코)'), w('No Se Habla de Bruno', 3, '브루노는 말 안 해(엔칸토)'),
-      w('Orejas de Mickey', 3, '미키 귀 머리띠'), w('Walt Disney', 3, '월트 디즈니'), w('El Jorobado de Notre Dame', 3, '노틀담의 꼽추'), w('La Bella Durmiente', 3, '잠자는 숲속의 공주'),
-      w('Valiente', 3, '메리다와 마법의 숲'), w('Luca', 3, '루카'), w('Red', 3, '메이의 새빨간 비밀'), w('Piratas del Caribe', 3, '캐리비안의 해적'),
-      w('El Extraño Mundo de Jack', 3, '크리스마스의 악몽'), w('Fantasía', 3, '판타지아'),
-    ],
-  },
+  buildDisneyDeck('friends', 'es'),
   {
     id: 'friends-es-movies',
     audience: 'friends',

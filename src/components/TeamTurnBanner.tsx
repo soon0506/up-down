@@ -1,5 +1,5 @@
 import { ArrowLeft, Play, Sparkles, Trophy } from 'lucide-react';
-import { filterWordsByDifficulty } from '../data';
+import { filterWordsByDifficulty, getDeckById } from '../data';
 import type {
   CategoryDeck,
   DifficultyFilter,
@@ -27,7 +27,7 @@ export function TeamTurnBanner({
   const currentRound = Math.floor(match.currentTurnIndex / teamCount) + 1;
   const fixedDeck =
     match.categoryRule === 'fixed'
-      ? decks.find((d) => d.id === match.fixedDeckId) ?? decks[0]
+      ? (match.fixedDeckId ? getDeckById(match.fixedDeckId) : undefined) ?? decks[0]
       : null;
 
   return (
@@ -142,7 +142,14 @@ export function TeamTurnBanner({
                       <span className="deck-emoji" aria-hidden="true">
                         {deck.emoji}
                       </span>
-                      <span className="deck-count-badge">{count}단어</span>
+                      <div className="deck-badges">
+                        {deck.subDecks && deck.subDecks.length > 0 && (
+                          <span className="deck-sub-badge">
+                            세부 {deck.subDecks.length}개 ▾
+                          </span>
+                        )}
+                        <span className="deck-count-badge">{count}단어</span>
+                      </div>
                     </div>
                     <div className="deck-card-body">
                       <h3 className="deck-card-title">{deck.title}</h3>

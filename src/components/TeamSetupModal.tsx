@@ -40,7 +40,10 @@ export function TeamSetupModal({
   const [categoryRule, setCategoryRule] = useState<TeamCategoryRule>('per-turn');
   const [fixedDeckId, setFixedDeckId] = useState<string>(decks[0]?.id ?? '');
 
-  const resolvedFixedId = decks.some((d) => d.id === fixedDeckId)
+  const selectableDecks = decks.flatMap((d) =>
+    d.subDecks ? [d, ...d.subDecks] : [d],
+  );
+  const resolvedFixedId = selectableDecks.some((d) => d.id === fixedDeckId)
     ? fixedDeckId
     : (decks[0]?.id ?? '');
 
@@ -193,11 +196,24 @@ export function TeamSetupModal({
               value={resolvedFixedId}
               onChange={(e) => setFixedDeckId(e.target.value)}
             >
-              {decks.map((deck) => (
-                <option key={deck.id} value={deck.id}>
-                  {deck.emoji} {deck.title}
-                </option>
-              ))}
+              {decks.flatMap((deck) => {
+                const items = [
+                  <option key={deck.id} value={deck.id}>
+                    {deck.emoji} {deck.title}
+                    {deck.subDecks ? ' (전체 섞기)' : ''}
+                  </option>,
+                ];
+                if (deck.subDecks) {
+                  for (const sub of deck.subDecks) {
+                    items.push(
+                      <option key={sub.id} value={sub.id}>
+                        &nbsp;&nbsp;↳ {sub.emoji} {sub.title}
+                      </option>,
+                    );
+                  }
+                }
+                return items;
+              })}
             </select>
           </div>
         )}

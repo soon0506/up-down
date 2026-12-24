@@ -304,6 +304,11 @@ export function HomeScreen({
                       {deck.emoji}
                     </span>
                     <div className="deck-badges">
+                      {deck.subDecks && deck.subDecks.length > 0 && (
+                        <span className="deck-sub-badge">
+                          세부 {deck.subDecks.length}개 ▾
+                        </span>
+                      )}
                       {best !== undefined && (
                         <span className="deck-best-badge">
                           <Zap size={12} aria-hidden="true" />

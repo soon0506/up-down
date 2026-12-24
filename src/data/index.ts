@@ -84,8 +84,13 @@ export function getDecksForMode(
 }
 
 export function getDeckById(id: string): CategoryDeck | undefined {
-  const direct = ALL_BASE_DECKS.find((d) => d.id === id);
-  if (direct) return direct;
+  for (const deck of ALL_BASE_DECKS) {
+    if (deck.id === id) return deck;
+    if (deck.subDecks) {
+      const sub = deck.subDecks.find((s) => s.id === id);
+      if (sub) return sub;
+    }
+  }
 
   const match = /^(kids|friends)-(ko|en|es)-mix$/.exec(id);
   if (match) {
