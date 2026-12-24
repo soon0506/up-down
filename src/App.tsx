@@ -34,6 +34,21 @@ import { PlayScreen } from './components/PlayScreen';
 import { ResultScreen } from './components/ResultScreen';
 import { TeamFinalScreen } from './components/TeamFinalScreen';
 import { SettingsModal } from './components/SettingsModal';
+import { ShareQrModal } from './components/ShareQrModal';
+import {
+  InstallAppModal,
+  type BeforeInstallPromptEvent,
+} from './components/InstallAppModal';
+
+function detectStandaloneMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  const iosStandalone =
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+  const mediaStandalone =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(display-mode: standalone)').matches;
+  return iosStandalone || mediaStandalone;
+}
 
 export function App() {
   const initialPrefs = useMemo(() => loadHomePrefs(), []);
@@ -57,6 +72,14 @@ export function App() {
   const [teamMatch, setTeamMatch] = useState<TeamMatchState | null>(null);
   const [teamModalOpen, setTeamModalOpen] = useState<boolean>(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState<boolean>(false);
+  const [shareQrModalOpen, setShareQrModalOpen] = useState<boolean>(false);
+  const [installModalOpen, setInstallModalOpen] = useState<boolean>(false);
+
+  const [isInstalledStandalone, setIsInstalledStandalone] = useState<boolean>(
+    () => detectStandaloneMode(),
+  );
+  const [deferredInstallPrompt, setDeferredInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
 
   const [motionPermission, setMotionPermission] =
     useState<MotionPermissionState>(() =>
@@ -64,7 +87,6 @@ export function App() {
     );
   const [rotationDeg, setRotationDeg] = useState<90 | -90>(90);
 
-  // Track used word texts per session so repeated rounds avoid duplicates
   const usedWordsRef = useRef<Set<string>>(new Set());
 
   const decks = useMemo(
@@ -72,7 +94,35 @@ export function App() {
     [audience, language],
   );
 
-  // Sync sound engine & theme attribute
+  // Listen for Android/Desktop Chrome native PWA install prompt
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => {
+      setIsInstalledStandalone(true);
+      setDeferredInstallPrompt(null);
+      setInstallModalOpen(false);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const handleTriggerNativeInstall = useCallback(async () => {
+    if (!deferredInstallPrompt) return;
+    await deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      setDeferredInstallPrompt(null);
+      setInstallModalOpen(false);
+    }
+  }, [deferredInstallPrompt]);
+
   useEffect(() => {
     soundEngine.setEnabled(settings.soundEnabled);
     saveSettings(settings);
@@ -83,7 +133,6 @@ export function App() {
     document.documentElement.dataset.audience = audience;
   }, [audience, language, difficulty]);
 
-  // Helper: request iOS motion permission directly inside user click if still unknown
   const ensureSensorPermissionOnGesture = useCallback(async () => {
     soundEngine.unlock();
     if (needsExplicitMotionPermission() && motionPermission === 'unknown') {
@@ -237,12 +286,15 @@ export function App() {
           decks={decks}
           settings={settings}
           bestScores={bestScores}
+          isInstalledStandalone={isInstalledStandalone}
           onChangeAudience={setAudience}
           onChangeLanguage={setLanguage}
           onChangeDifficulty={setDifficulty}
           onSelectDeck={handleSelectDeckFromHome}
           onOpenTeamSetup={() => setTeamModalOpen(true)}
           onOpenSettings={() => setSettingsModalOpen(true)}
+          onOpenShareQr={() => setShareQrModalOpen(true)}
+          onOpenInstallGuide={() => setInstallModalOpen(true)}
         />
       )}
 
@@ -328,6 +380,18 @@ export function App() {
         language={language}
         onStartMatch={handleStartTeamMatch}
         onClose={() => setTeamModalOpen(false)}
+      />
+
+      <ShareQrModal
+        open={shareQrModalOpen}
+        onClose={() => setShareQrModalOpen(false)}
+      />
+
+      <InstallAppModal
+        open={installModalOpen}
+        deferredPrompt={deferredInstallPrompt}
+        onTriggerNativeInstall={handleTriggerNativeInstall}
+        onClose={() => setInstallModalOpen(false)}
       />
     </div>
   );

@@ -6,8 +6,10 @@ import type {
   WordItem,
 } from '../types/game';
 import { DECKS_FRIENDS_EN } from './decksFriendsEn';
+import { DECKS_FRIENDS_ES } from './decksFriendsEs';
 import { DECKS_FRIENDS_KO } from './decksFriendsKo';
 import { DECKS_KIDS_EN } from './decksKidsEn';
+import { DECKS_KIDS_ES } from './decksKidsEs';
 import { DECKS_KIDS_KO } from './decksKidsKo';
 
 export const ALL_BASE_DECKS: CategoryDeck[] = [
@@ -15,6 +17,8 @@ export const ALL_BASE_DECKS: CategoryDeck[] = [
   ...DECKS_FRIENDS_KO,
   ...DECKS_KIDS_EN,
   ...DECKS_FRIENDS_EN,
+  ...DECKS_KIDS_ES,
+  ...DECKS_FRIENDS_ES,
 ];
 
 function createMixDeck(
@@ -34,21 +38,33 @@ function createMixDeck(
     }
   }
 
-  const isKo = language === 'ko';
   const isKids = audience === 'kids';
+  let title: string;
+  let subtitle: string;
+
+  if (language === 'ko') {
+    title = '전체 랜덤 믹스';
+    subtitle = isKids
+      ? '모든 키즈·패밀리 주제를 한 번에!'
+      : '모든 프렌즈 주제를 한 번에!';
+  } else if (language === 'es') {
+    title = 'Mezcla Total';
+    subtitle = isKids
+      ? '¡Todos los temas de Familia mezclados!'
+      : '¡Todos los temas de Amigos mezclados!';
+  } else {
+    title = 'All Mix Shuffle';
+    subtitle = isKids
+      ? 'Every Kids & Family deck mixed!'
+      : 'Every Friends deck mixed together!';
+  }
 
   return {
     id: `${audience}-${language}-mix`,
     audience,
     language,
-    title: isKo ? '전체 랜덤 믹스' : 'All Mix Shuffle',
-    subtitle: isKo
-      ? isKids
-        ? '모든 키즈·패밀리 주제를 한 번에!'
-        : '모든 프렌즈 주제를 한 번에!'
-      : isKids
-        ? 'Every Kids & Family deck mixed!'
-        : 'Every Friends deck mixed together!',
+    title,
+    subtitle,
     emoji: '🎲',
     gradient: isKids ? ['#FFB703', '#FB5607'] : ['#FF006E', '#8338EC'],
     accentColor: isKids ? '#FB5607' : '#FF006E',
@@ -71,8 +87,7 @@ export function getDeckById(id: string): CategoryDeck | undefined {
   const direct = ALL_BASE_DECKS.find((d) => d.id === id);
   if (direct) return direct;
 
-  // Handle mix deck IDs like "kids-ko-mix"
-  const match = /^(kids|friends)-(ko|en)-mix$/.exec(id);
+  const match = /^(kids|friends)-(ko|en|es)-mix$/.exec(id);
   if (match) {
     const audience = match[1] as AudienceMode;
     const language = match[2] as LanguageMode;
@@ -98,11 +113,6 @@ export function shuffleWords<T>(items: T[]): T[] {
   return arr;
 }
 
-/**
- * Draws a shuffled queue of words prioritizing words not yet seen in this session.
- * If the unseen pool runs low, appends shuffled previously seen words at the end
- * so players never hit a dead end mid-round.
- */
 export function buildRoundWordQueue(
   deck: CategoryDeck,
   difficulty: DifficultyFilter,

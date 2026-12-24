@@ -1,5 +1,7 @@
 import {
   Clock,
+  Download,
+  QrCode,
   Settings,
   Sparkles,
   Trophy,
@@ -23,12 +25,15 @@ interface HomeScreenProps {
   decks: CategoryDeck[];
   settings: GameSettings;
   bestScores: Record<string, number>;
+  isInstalledStandalone: boolean;
   onChangeAudience: (mode: AudienceMode) => void;
   onChangeLanguage: (lang: LanguageMode) => void;
   onChangeDifficulty: (diff: DifficultyFilter) => void;
   onSelectDeck: (deck: CategoryDeck) => void;
   onOpenTeamSetup: () => void;
   onOpenSettings: () => void;
+  onOpenShareQr: () => void;
+  onOpenInstallGuide: () => void;
 }
 
 const DIFFICULTIES: Array<{ value: DifficultyFilter; label: string; stars?: string }> = [
@@ -45,13 +50,29 @@ export function HomeScreen({
   decks,
   settings,
   bestScores,
+  isInstalledStandalone,
   onChangeAudience,
   onChangeLanguage,
   onChangeDifficulty,
   onSelectDeck,
   onOpenTeamSetup,
   onOpenSettings,
+  onOpenShareQr,
+  onOpenInstallGuide,
 }: HomeScreenProps) {
+  const sectionTitle =
+    language === 'ko'
+      ? audience === 'kids'
+        ? '키즈·패밀리 주제 고르기'
+        : '프렌즈 파티 주제 고르기'
+      : language === 'es'
+        ? audience === 'kids'
+          ? 'Temas Familia · Español'
+          : 'Temas Amigos · Español'
+        : audience === 'kids'
+          ? 'Kids & Family · English'
+          : 'Friends · English';
+
   return (
     <div className="home-shell">
       {/* Top header */}
@@ -70,21 +91,52 @@ export function HomeScreen({
           </div>
         </div>
 
-        <button
-          type="button"
-          className="icon-circle-btn header-settings-btn"
-          aria-label="게임 설정 열기"
-          onClick={() => {
-            soundEngine.unlock();
-            soundEngine.playTap();
-            onOpenSettings();
-          }}
-        >
-          <Settings size={22} aria-hidden="true" />
-        </button>
+        <div className="header-actions">
+          {!isInstalledStandalone && (
+            <button
+              type="button"
+              className="install-pill-btn"
+              aria-label="홈 화면에 앱 추가 방법 보기"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.playTap();
+                onOpenInstallGuide();
+              }}
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>앱 추가</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="icon-circle-btn"
+            aria-label="QR 코드로 친구에게 공유"
+            onClick={() => {
+              soundEngine.unlock();
+              soundEngine.playTap();
+              onOpenShareQr();
+            }}
+          >
+            <QrCode size={20} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            className="icon-circle-btn header-settings-btn"
+            aria-label="게임 설정 열기"
+            onClick={() => {
+              soundEngine.unlock();
+              soundEngine.playTap();
+              onOpenSettings();
+            }}
+          >
+            <Settings size={21} aria-hidden="true" />
+          </button>
+        </div>
       </header>
 
-      {/* 2x2 Mode Switcher Panel */}
+      {/* Mode Switcher Panel */}
       <section className="mode-panel" aria-label="게임 모드 선택">
         <div className="mode-switch-row">
           {/* Audience Mode */}
@@ -115,7 +167,7 @@ export function HomeScreen({
             </button>
           </div>
 
-          {/* Language Mode */}
+          {/* Language Mode (KR / EN / ES) */}
           <div className="pill-switch lang-switch" role="group" aria-label="언어 모드">
             <button
               type="button"
@@ -140,6 +192,18 @@ export function HomeScreen({
             >
               <span aria-hidden="true">🇺🇸</span>
               <span>English</span>
+            </button>
+            <button
+              type="button"
+              className={`pill-opt ${language === 'es' ? 'is-active' : ''}`}
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.playTap();
+                onChangeLanguage('es');
+              }}
+            >
+              <span aria-hidden="true">🇪🇸</span>
+              <span>Español</span>
             </button>
           </div>
         </div>
@@ -208,18 +272,10 @@ export function HomeScreen({
         <div className="section-head">
           <h2 className="section-title">
             <Sparkles size={18} aria-hidden="true" />
-            <span>
-              {language === 'ko'
-                ? audience === 'kids'
-                  ? '키즈·패밀리 주제 고르기'
-                  : '프렌즈 파티 주제 고르기'
-                : audience === 'kids'
-                  ? 'Kids & Family English Decks'
-                  : 'Friends English Decks'}
-            </span>
+            <span>{sectionTitle}</span>
           </h2>
           <span className="section-meta">
-            {language === 'en' && settings.showKoreanHint ? '한글 힌트 ON · ' : ''}
+            {language !== 'ko' && settings.showKoreanHint ? '한글 힌트 ON · ' : ''}
             {decks.length}개 덱
           </span>
         </div>
@@ -273,6 +329,34 @@ export function HomeScreen({
           이마에 가로로 대고 <strong>아래로 숙이면 정답</strong> ·{' '}
           <strong>위로 젖히면 패스</strong>
         </p>
+        <div className="footer-quick-links">
+          <button
+            type="button"
+            className="footer-chip-btn"
+            onClick={() => {
+              soundEngine.unlock();
+              soundEngine.playTap();
+              onOpenShareQr();
+            }}
+          >
+            <QrCode size={15} aria-hidden="true" />
+            옆 사람에게 QR로 공유하기
+          </button>
+          {!isInstalledStandalone && (
+            <button
+              type="button"
+              className="footer-chip-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.playTap();
+                onOpenInstallGuide();
+              }}
+            >
+              <Download size={15} aria-hidden="true" />
+              홈 화면에 앱 추가
+            </button>
+          )}
+        </div>
       </footer>
     </div>
   );

@@ -111,8 +111,8 @@ export function SettingsModal({
 
           <label className="toggle-row">
             <div>
-              <div className="setting-label">영어 모드 한글 뜻 힌트</div>
-              <div className="setting-sub">English 단어 아래 작은 한글 뜻 함께 표시</div>
+              <div className="setting-label">외국어(EN/ES) 한글 뜻 힌트</div>
+              <div className="setting-sub">English · Español 단어 아래 작은 한글 뜻 함께 표시</div>
             </div>
             <input
               type="checkbox"

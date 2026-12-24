@@ -1,5 +1,5 @@
 export type AudienceMode = 'kids' | 'friends';
-export type LanguageMode = 'ko' | 'en';
+export type LanguageMode = 'ko' | 'en' | 'es';
 export type DifficultyLevel = 1 | 2 | 3;
 export type DifficultyFilter = 'all' | DifficultyLevel;
 export type PlayMode = 'free' | 'team';

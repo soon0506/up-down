@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus, Trash2, Trophy } from 'lucide-react';
 import type {
   CategoryDeck,
+  LanguageMode,
   TeamCategoryRule,
   TeamMatchState,
 } from '../types/game';
@@ -11,7 +12,7 @@ import { DialogShell } from './DialogShell';
 interface TeamSetupModalProps {
   open: boolean;
   decks: CategoryDeck[];
-  language: 'ko' | 'en';
+  language: LanguageMode;
   onStartMatch: (match: TeamMatchState) => void;
   onClose: () => void;
 }
@@ -19,6 +20,7 @@ interface TeamSetupModalProps {
 const TEAM_COLORS = ['#FF5A36', '#2563EB', '#10B981', '#9333EA'];
 const DEFAULT_NAMES_KO = ['A팀', 'B팀', 'C팀', 'D팀'];
 const DEFAULT_NAMES_EN = ['Team A', 'Team B', 'Team C', 'Team D'];
+const DEFAULT_NAMES_ES = ['Equipo A', 'Equipo B', 'Equipo C', 'Equipo D'];
 
 export function TeamSetupModal({
   open,
@@ -27,7 +29,12 @@ export function TeamSetupModal({
   onStartMatch,
   onClose,
 }: TeamSetupModalProps) {
-  const defaults = language === 'ko' ? DEFAULT_NAMES_KO : DEFAULT_NAMES_EN;
+  const defaults =
+    language === 'ko'
+      ? DEFAULT_NAMES_KO
+      : language === 'es'
+        ? DEFAULT_NAMES_ES
+        : DEFAULT_NAMES_EN;
   const [teamNames, setTeamNames] = useState<string[]>([defaults[0], defaults[1]]);
   const [roundsPerTeam, setRoundsPerTeam] = useState<number>(2);
   const [categoryRule, setCategoryRule] = useState<TeamCategoryRule>('per-turn');

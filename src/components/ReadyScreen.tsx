@@ -48,7 +48,7 @@ export function ReadyScreen({
   const holdStartRef = useRef<number | null>(null);
   const manualFlipLockRef = useRef<boolean>(false);
 
-  const isKo = deck.language === 'ko';
+  const lang = deck.language;
   const showPermissionBtn =
     needsExplicitMotionPermission() && motionPermission !== 'granted';
 
@@ -141,20 +141,23 @@ export function ReadyScreen({
     }
   };
 
-  const downLabel = settings.invertTilt
-    ? isKo
-      ? '패스'
-      : 'PASS'
-    : isKo
-      ? '정답!'
-      : 'CORRECT!';
-  const upLabel = settings.invertTilt
-    ? isKo
-      ? '정답!'
-      : 'CORRECT!'
-    : isKo
-      ? '패스'
-      : 'PASS';
+  const correctWord = lang === 'ko' ? '정답!' : lang === 'es' ? '¡CORRECTO!' : 'CORRECT!';
+  const passWord = lang === 'ko' ? '패스' : lang === 'es' ? 'PASO' : 'PASS';
+  const readyEyebrow =
+    countdown !== null && countdown > 0
+      ? lang === 'ko'
+        ? '준비하세요!'
+        : lang === 'es'
+          ? '¡PREPÁRATE!'
+          : 'GET READY!'
+      : lang === 'ko'
+        ? '시작!'
+        : lang === 'es'
+          ? '¡YA!'
+          : 'GO!';
+
+  const downLabel = settings.invertTilt ? passWord : correctWord;
+  const upLabel = settings.invertTilt ? correctWord : passWord;
 
   return (
     <LandscapeStage
@@ -211,17 +214,9 @@ export function ReadyScreen({
       {/* Main Ready Content or Countdown */}
       {countdown !== null ? (
         <div className="countdown-center" aria-live="assertive">
-          <span className="countdown-eyebrow">
-            {countdown > 0
-              ? isKo
-                ? '준비하세요!'
-                : 'GET READY!'
-              : isKo
-                ? '시작!'
-                : 'GO!'}
-          </span>
+          <span className="countdown-eyebrow">{readyEyebrow}</span>
           <div key={countdown} className="countdown-number">
-            {countdown > 0 ? countdown : 'GO!'}
+            {countdown > 0 ? countdown : lang === 'es' ? '¡YA!' : 'GO!'}
           </div>
         </div>
       ) : (

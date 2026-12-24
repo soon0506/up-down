@@ -28,11 +28,20 @@ interface PlayScreenProps {
   onAbort: () => void;
 }
 
+/**
+ * Computes visual character width so Hangul/CJK chars count as 1.0
+ * while Latin/digits/spaces count as ~0.58. Keeps both Korean and English
+ * words maximally huge without overflowing the landscape forehead stage.
+ */
 function getWordSizeClass(text: string): string {
-  const len = text.length;
-  if (len <= 4) return 'word-size-xl';
-  if (len <= 8) return 'word-size-lg';
-  if (len <= 14) return 'word-size-md';
+  let visualLen = 0;
+  for (const ch of text) {
+    visualLen += /[\u3131-\uD79D\u4E00-\u9FFF]/.test(ch) ? 1.0 : 0.58;
+  }
+  if (visualLen <= 3.2) return 'word-size-xxl';
+  if (visualLen <= 5.6) return 'word-size-xl';
+  if (visualLen <= 8.4) return 'word-size-lg';
+  if (visualLen <= 12.5) return 'word-size-md';
   return 'word-size-sm';
 }
 
@@ -58,7 +67,10 @@ export function PlayScreen({
   const flashTimerRef = useRef<number | null>(null);
   const lastActionAtRef = useRef<number>(0);
 
-  const isKo = deck.language === 'ko';
+  const lang = deck.language;
+  const scoreLabel = lang === 'ko' ? '정답' : lang === 'es' ? 'PUNTOS' : 'SCORE';
+  const correctLabel = lang === 'ko' ? '정답!' : lang === 'es' ? '¡CORRECTO!' : 'CORRECT!';
+  const passLabel = lang === 'ko' ? '패스' : lang === 'es' ? 'PASO' : 'PASS';
   const currentWord = wordQueue[wordIndex % wordQueue.length];
   const score = results.filter((r) => r.status === 'correct').length;
 
@@ -236,7 +248,7 @@ export function PlayScreen({
               aria-hidden="true"
             />
           )}
-          <span className="play-score-label">{isKo ? '정답' : 'SCORE'}</span>
+          <span className="play-score-label">{scoreLabel}</span>
           <strong className="play-score-num">{score}</strong>
         </div>
       </div>
@@ -248,14 +260,14 @@ export function PlayScreen({
             <div className="flash-icon-circle">
               <Check size={56} strokeWidth={3.5} aria-hidden="true" />
             </div>
-            <div className="flash-label">{isKo ? '정답!' : 'CORRECT!'}</div>
+            <div className="flash-label">{correctLabel}</div>
           </div>
         ) : flash === 'pass' ? (
           <div className="flash-feedback">
             <div className="flash-icon-circle">
               <SkipForward size={52} strokeWidth={3} aria-hidden="true" />
             </div>
-            <div className="flash-label">{isKo ? '패스' : 'PASS'}</div>
+            <div className="flash-label">{passLabel}</div>
           </div>
         ) : (
           <div className="word-card-display">
@@ -270,7 +282,7 @@ export function PlayScreen({
             <h1 className={`play-word-text ${getWordSizeClass(currentWord.text)}`}>
               {currentWord.text}
             </h1>
-            {deck.language === 'en' &&
+            {deck.language !== 'ko' &&
               settings.showKoreanHint &&
               currentWord.hintKo && (
                 <p className="word-ko-hint">{currentWord.hintKo}</p>
@@ -288,7 +300,7 @@ export function PlayScreen({
             onClick={() => handleAction('pass')}
           >
             <SkipForward size={20} aria-hidden="true" />
-            <span>{isKo ? '패스 (↑)' : 'PASS (↑)'}</span>
+            <span>{passLabel} (↑)</span>
           </button>
           <button
             type="button"
@@ -296,7 +308,7 @@ export function PlayScreen({
             onClick={() => handleAction('correct')}
           >
             <Check size={22} aria-hidden="true" />
-            <span>{isKo ? '정답! (↓)' : 'CORRECT! (↓)'}</span>
+            <span>{correctLabel} (↓)</span>
           </button>
         </div>
       )}
